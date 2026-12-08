@@ -2,9 +2,29 @@
  * Real Estate Records Retrieval Fee Calculator
  * Mobile American Notary & Apostilles
  *
- * Scope: retrieval (purchase / in-person pickup) of documents ALREADY on record.
+ * Scope: retrieval (purchase / in-person pickup) of documents ALREADY on record,
+ * including index RESEARCH needed to locate them.
  * This is NOT the recording calculator — no SB2, no fraud fee, no AB 1466.
  *
+ * ── Our fee, two parts ──────────────────────────────────────────────────────
+ * 1. TRIP FEE (flat). Covers travel, counter time, purchase, and hand-back.
+ *    It includes retrieval of up to `researchIncluded` documents.
+ * 2. RESEARCH FEE (per document, beyond the included count). Locating and
+ *    pulling records is index work measured in hours, not a flat errand, so
+ *    documents past the included allowance are priced individually:
+ *      documents (included+1) .. researchTier1Max  -> researchTier1 each
+ *      documents past researchTier1Max             -> researchTier2 each
+ *    The tier-2 step down is a volume concession: past the first tier you are
+ *    scrolling the same index run, so marginal time drops.
+ * 3. NAME SEARCH SETUP (per name). Charged when the client cannot supply a
+ *    document number or book and page. Reading an index by name and year is the
+ *    slow part of the job, and Orange and Ventura recorder staff will not search
+ *    for the public at all — the search is ours, start to finish.
+ *
+ * Each recorder VISIT carries its own trip fee. A job that takes three visits
+ * bills three trip fees; the calculator prices one visit.
+ *
+ * ── County pass-through ─────────────────────────────────────────────────────
  * Copy fees are per page, never a flat per-document rate.
  *
  * certMode controls how the itemization is DISPLAYED so that each line matches
@@ -23,10 +43,20 @@
  *   Ventura County $2.00 first / $1.00 addl + $1.00 certification
  *                  Source: clerkrecorder.venturacounty.gov ordering-a-copy-of-official-records
  *
- * Fees verified August 2026. Final amount confirmed at the counter.
+ * County copy fees verified December 2026. Our service fees set December 2026.
+ * Final amount confirmed at the counter.
  */
 (function () {
   'use strict';
+
+  /* Our service fees are the same in every county; only the trip fee moves. */
+  var RESEARCH = {
+    included: 5,      /* documents the trip fee already covers */
+    tier1: 55,        /* per document, included+1 through tier1Max */
+    tier1Max: 15,     /* last document billed at tier1 */
+    tier2: 40,        /* per document, past tier1Max */
+    nameSetup: 95     /* per name, when no document number is supplied */
+  };
 
   var COUNTIES = {
     la: {
@@ -53,6 +83,7 @@
       firstPage: 1,
       addlPage: 1,
       certPerDoc: 1,
+      /* Recorder staff do not search the index for the public. */
       searchPerNameYear: 0,
       searchMinimum: 0,
       cardHandling: 0,
@@ -89,8 +120,49 @@
     var serviceLines = [];
     var serviceTotal = 0;
 
-    serviceLines.push({ label: c.name + ' recorder trip fee (in person)', amount: c.tripFee });
+    serviceLines.push({
+      label: c.name + ' recorder trip fee (in person, includes ' +
+             RESEARCH.included + ' documents)',
+      amount: c.tripFee
+    });
     serviceTotal += c.tripFee;
+
+    /* Research fee: per document past the trip-fee allowance. */
+    if (docs > RESEARCH.included) {
+      var tier1Count = Math.min(docs, RESEARCH.tier1Max) - RESEARCH.included;
+      if (tier1Count > 0) {
+        var tier1Total = tier1Count * RESEARCH.tier1;
+        serviceLines.push({
+          label: 'Records research — documents ' + (RESEARCH.included + 1) +
+                 ' to ' + RESEARCH.tier1Max + ' (' + tier1Count + ' × ' +
+                 fmt(RESEARCH.tier1) + ')',
+          amount: tier1Total
+        });
+        serviceTotal += tier1Total;
+      }
+      if (docs > RESEARCH.tier1Max) {
+        var tier2Count = docs - RESEARCH.tier1Max;
+        var tier2Total = tier2Count * RESEARCH.tier2;
+        serviceLines.push({
+          label: 'Records research — documents past ' + RESEARCH.tier1Max +
+                 ' (' + tier2Count + ' × ' + fmt(RESEARCH.tier2) + ')',
+          amount: tier2Total
+        });
+        serviceTotal += tier2Total;
+      }
+    }
+
+    /* Name search setup: our index reading, when no number was supplied. */
+    if (opts.needSearch) {
+      var setupTotal = opts.searchNames * RESEARCH.nameSetup;
+      serviceLines.push({
+        label: 'Index research setup — per name (' + opts.searchNames +
+               ' name' + (opts.searchNames > 1 ? 's' : '') + ' × ' +
+               fmt(RESEARCH.nameSetup) + ')',
+        amount: setupTotal
+      });
+      serviceTotal += setupTotal;
+    }
 
     /* ── Group B: county pass-through ──────────────────────────────────── */
     var countyLines = [];
@@ -128,14 +200,14 @@
       countyTotal += certTotal;
     }
 
-    /* Staff index search — LA only, and only when the client cannot supply a
-       document number or book-and-page. Non-refundable. */
+    /* County staff index search — LA only, and only when the client cannot
+       supply a document number or book-and-page. Non-refundable. */
     var searchTotal = 0;
     if (opts.needSearch && c.searchPerNameYear > 0) {
       searchTotal = opts.searchNames * opts.searchYears * c.searchPerNameYear;
       if (searchTotal < c.searchMinimum) searchTotal = c.searchMinimum;
       countyLines.push({
-        label: 'Index search — non-refundable (' + opts.searchNames + ' name' +
+        label: 'County index search — non-refundable (' + opts.searchNames + ' name' +
                (opts.searchNames > 1 ? 's' : '') + ' × ' + opts.searchYears + ' year' +
                (opts.searchYears > 1 ? 's' : '') + ' × ' + fmt(c.searchPerNameYear) + ')',
         amount: searchTotal
@@ -150,13 +222,15 @@
 
     return {
       county: c,
+      research: RESEARCH,
       serviceLines: serviceLines,
       serviceTotal: serviceTotal,
       countyLines: countyLines,
       countyTotal: countyTotal,
       grandTotal: serviceTotal + countyTotal,
       certified: certified,
-      needSearch: opts.needSearch
+      needSearch: opts.needSearch,
+      docs: docs
     };
   }
 
@@ -175,10 +249,20 @@
     } else {
       notes.push('Plain copies have no official standing. If a lender, court, or title company is asking for the document, you almost certainly need a certified copy.');
     }
+    if (r.docs > r.research.included) {
+      notes.push('The trip fee covers travel and counter time for ' + r.research.included +
+                 ' documents. Locating and pulling everything past that is index research, billed per document at ' +
+                 fmt(r.research.tier1) + ' and ' + fmt(r.research.tier2) + ' by volume band.');
+    }
     if (r.needSearch) {
-      notes.push('The index search fee is <strong>non-refundable</strong> — the county keeps it even if no matching document is found.');
+      notes.push('Searching by name instead of document number is the slow part of the job, so it carries a ' +
+                 fmt(r.research.nameSetup) + ' setup per name. In Orange and Ventura counties the recorder&rsquo;s staff will not search the index for the public at all — that search is ours, start to finish.');
+      if (r.county.searchPerNameYear > 0) {
+        notes.push('The county index search fee is <strong>non-refundable</strong> — the county keeps it even if no matching document is found.');
+      }
     }
     notes.push('Recorders sell the <strong>complete document</strong> only. Page counts are unknown until we are at the counter, so we ask you to authorize a not-to-exceed dollar amount before the trip.');
+    notes.push('Each recorder visit carries its own trip fee. If a large job cannot be finished in one visit, the trip fee applies per visit and we tell you before we go.');
 
     return (
       '<div class="dr-calc__groups">' +
@@ -186,7 +270,7 @@
         '<section class="dr-calc__group dr-calc__group--service" aria-label="Our service fee">' +
           '<header class="dr-calc__group-header">' +
             '<span class="dr-calc__group-title">Our Service Fee</span>' +
-            '<span class="dr-calc__group-sub">In-person trip to the recorder, retrieval, and hand-back to you</span>' +
+            '<span class="dr-calc__group-sub">In-person trip to the recorder, index research, retrieval, and hand-back to you</span>' +
           '</header>' +
           '<table class="dr-calc__table dr-calc__table--service" aria-label="Our service fee breakdown">' +
             '<tbody>' + rowsFor(r.serviceLines) + '</tbody>' +
@@ -220,7 +304,7 @@
       '<ul class="rr-calc__notes">' +
         notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') +
       '</ul>' +
-      '<p class="dr-calc__disclaimer">Copy fees verified August 2026 against the LA, Orange, and Ventura recorder fee schedules &middot; County fees are pass-through and paid directly to the recorder &middot; Final amount confirmed at the counter.</p>'
+      '<p class="dr-calc__disclaimer">County copy fees verified December 2026 against the LA, Orange, and Ventura recorder fee schedules &middot; County fees are pass-through and paid directly to the recorder &middot; Final amount confirmed at the counter.</p>'
     );
   }
 
@@ -229,10 +313,9 @@
     var el = {
       county: wrapper.querySelector('[data-rr-county]'),
       type: wrapper.querySelector('[data-rr-type]'),
+      lookup: wrapper.querySelector('[data-rr-lookup]'),
       docs: wrapper.querySelector('[data-rr-docs]'),
       pages: wrapper.querySelector('[data-rr-pages]'),
-      search: wrapper.querySelector('[data-rr-search]'),
-      searchRow: wrapper.querySelector('[data-rr-search-row]'),
       names: wrapper.querySelector('[data-rr-names]'),
       years: wrapper.querySelector('[data-rr-years]'),
       cardRow: wrapper.querySelector('[data-rr-card-row]'),
@@ -262,16 +345,18 @@
       var countyKey = el.county.value || 'la';
       var c = COUNTIES[countyKey];
 
-      /* Only LA sells a staff index search; only LA charges card handling. */
-      var searchAvailable = c.searchPerNameYear > 0;
-      if (el.searchRow) el.searchRow.style.display = searchAvailable ? '' : 'none';
+      /* Only LA charges card handling on counter orders. */
       if (el.cardRow) el.cardRow.style.display = c.cardHandling > 0 ? '' : 'none';
 
-      var needSearch = searchAvailable && el.search && el.search.checked;
+      /* 'research' = the client has no document number or book-and-page. */
+      var needSearch = !!(el.lookup && el.lookup.value === 'research');
       var namesRow = wrapper.querySelector('[data-rr-names-row]');
       var yearsRow = wrapper.querySelector('[data-rr-years-row]');
       if (namesRow) namesRow.style.display = needSearch ? '' : 'none';
-      if (yearsRow) yearsRow.style.display = needSearch ? '' : 'none';
+      if (yearsRow) {
+        /* Years only matter where the county bills its own search that way. */
+        yearsRow.style.display = (needSearch && c.searchPerNameYear > 0) ? '' : 'none';
+      }
 
       var result = runCalc({
         county: countyKey,
@@ -287,10 +372,9 @@
       el.output.innerHTML = buildHTML(result);
     }
 
-    ['county', 'type', 'docs', 'pages', 'names', 'years'].forEach(function (k) {
+    ['county', 'type', 'lookup', 'docs', 'pages', 'names', 'years'].forEach(function (k) {
       if (el[k]) el[k].addEventListener(el[k].tagName === 'SELECT' ? 'change' : 'input', update);
     });
-    if (el.search) el.search.addEventListener('change', update);
     if (el.card) el.card.addEventListener('change', update);
 
     update();

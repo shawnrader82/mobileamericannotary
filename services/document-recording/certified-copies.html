@@ -6,7 +6,7 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
 
   <title>Certified Real Estate Records &amp; Copies | Los Angeles</title>
-  <meta name="description" content="We go to the LA, Orange or Ventura County Recorder in person and purchase certified copies of deeds and recorded documents for you. LA certified copies are $6 first page + $3 each additional. Trip fee from $175. Call (213) 933‑2507." />
+  <meta name="description" content="In-person trips to the LA, Orange or Ventura County Recorder: trip fee from $175 covering up to 5 documents, $55 per document researched past that, county copy fees at cost. Call (213) 933‑2507." />
 
   <link rel="canonical" href="https://www.mobileamericannotary.com/services/document-recording/certified-copies.html" />
 
@@ -67,12 +67,12 @@
     "priceSpecification": {
       "@type": "PriceSpecification",
       "priceCurrency": "USD",
-      "minPrice": "150",
-      "maxPrice": "200",
-      "description": "In-person recorder trip fee: Los Angeles County $175, Ventura County $200, Orange County $225. One flat trip fee covers any number of documents retrieved on the same visit. County copy fees are passed through at cost."
+      "minPrice": "175",
+      "maxPrice": "225",
+      "description": "In-person recorder trip fee: Los Angeles County $175, Ventura County $200, Orange County $225. The trip fee covers travel, counter time, and retrieval of up to 5 documents. Documents researched past the first five are $55 each through document 15 and $40 each after that; a name-based index search adds a $95 setup per name. County copy fees are passed through at cost."
     }
   },
-  "dateModified": "2026-10-28",
+  "dateModified": "2026-12-08",
   "datePublished": "2026-02-07"
 }
 </script>
@@ -137,6 +137,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Los Angeles County charges a staff index search fee of $0.50 per name per year with a $1.00 minimum. That fee is non-refundable — the county keeps it even if no matching document is located. Orange and Ventura County staff do not perform searches for the public, so you must supply the document number or book and page for those counties."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if you have to research the index to find the documents rather than just buy a copy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is a separate charge, because it is separate work. The trip fee covers the drive and the counter and includes retrieval of up to 5 documents when you supply a document number or book and page. Documents past that are $55 each through document 15 and $40 each after that. If there is no document number and the grantor and grantee index has to be read by name, a $95 setup per name applies. County copy and search fees stay at cost, and you approve a written not-to-exceed total before the trip."
       }
     },
     {
@@ -278,7 +286,7 @@
         </p>
         <ul class="home-hero__highlights" aria-label="Records retrieval highlights">
           <li>Deeds, liens, reconveyances, easements &amp; CC&amp;Rs</li>
-          <li>Trip fee: LA $175 &middot; Ventura $200 &middot; OC $225</li>
+          <li>Trip fee: LA $175 &middot; Ventura $200 &middot; OC $225, plus $55 per document researched past the first five</li>
           <li>Often same business day &middot; mail takes ~20 working days</li>
         </ul>
       </div>
@@ -316,7 +324,7 @@
         <header class="section-heading section-heading--centered ap-section-heading">
           <p class="section-kicker">Estimate your cost</p>
           <h2 id="cc-calc-title">Records Retrieval Cost Calculator.</h2>
-          <p class="ap-section-lead">Copy fees are charged per page, not per document. Enter the county, the number of documents, and how many pages each one runs to see the county cost plus our trip fee.</p>
+          <p class="ap-section-lead">Our fee has two parts: a flat trip fee for the drive and the counter, plus a per-document research fee for records past the first five. County copy fees are charged per page and passed through at cost. Enter the county, the number of documents, and how many pages each one runs.</p>
         </header>
 
         <div class="rr-calculator dr-calculator" role="region" aria-label="Real estate records retrieval fee calculator">
@@ -342,11 +350,12 @@
               <input type="number" id="rr-pages" data-rr-pages min="1" value="3" aria-label="Pages per document" />
             </div>
 
-            <div class="dr-calc-full rr-calc__check" data-rr-search-row>
-              <input type="checkbox" id="rr-search" data-rr-search />
-              <label for="rr-search">I don&rsquo;t have a document number &mdash; the recorder needs to search the index
-                <span>Adds the LA County staff search fee of $0.50 per name per year. Non-refundable.</span>
-              </label>
+            <div>
+              <label for="rr-lookup">Document Numbers</label>
+              <select id="rr-lookup" data-rr-lookup aria-label="Do you have a document number or book and page">
+                <option value="known">Yes, I have document numbers or book and page</option>
+                <option value="research">No, I need index research by name</option>
+              </select>
             </div>
             <div data-rr-names-row style="display:none">
               <label for="rr-names">Names to Search</label>
@@ -376,6 +385,80 @@
           </ul>
           <p style="margin:12px 0 0;font-size:0.88rem;color:#374151;line-height:1.7;">
             A street address on its own will not work. The official records index is built on names and document numbers, not addresses. If all you have is an address, identify the owner names first &mdash; then we can search by name and year.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ OUR RESEARCH PRICING ══════════════════ -->
+    <section class="ap-timelines" aria-labelledby="cc-research-title">
+      <div class="section-shell">
+        <header class="section-heading section-heading--centered ap-section-heading">
+          <p class="section-kicker">Our fee, in the open</p>
+          <h2 id="cc-research-title">How We Price the Research.</h2>
+          <p class="ap-section-lead">Driving to the recorder is a flat cost. Finding your documents in an index that spans 1851 to today is not. We price those two things separately, and you approve a not-to-exceed total in writing before we leave the office.</p>
+        </header>
+
+        <div class="rr-fee-table-wrap">
+          <table class="rr-fee-table">
+            <colgroup>
+              <col class="rr-col-county" />
+              <col class="rr-col-cert" />
+              <col class="rr-col-search" />
+              <col class="rr-col-total" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Charge</th>
+                <th scope="col">Fee</th>
+                <th scope="col">What it covers</th>
+                <th scope="col">Per</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Trip fee</th>
+                <td>LA $175 &middot; Ventura $200 &middot; Orange $225</td>
+                <td>Travel, counter time, purchase, and return of the documents to you. Includes retrieval of up to 5 documents.</td>
+                <td>Per visit</td>
+              </tr>
+              <tr>
+                <th scope="row">Research, documents 6 to 15</th>
+                <td>$55</td>
+                <td>Locating and pulling records past the trip-fee allowance: reading the index, confirming the right instrument, ordering the copy.</td>
+                <td>Per document</td>
+              </tr>
+              <tr>
+                <th scope="row">Research, documents 16 and up</th>
+                <td>$40</td>
+                <td>Same work at volume. Past 15 documents you are scrolling the same index run, so the marginal time is lower and the price follows it.</td>
+                <td>Per document</td>
+              </tr>
+              <tr>
+                <th scope="row">Name search setup</th>
+                <td>$95</td>
+                <td>Charged when you have no document number or book and page. Reading a grantor and grantee index by name and year is the slow part of the job, and Orange and Ventura recorder staff will not search for the public at all.</td>
+                <td>Per name</td>
+              </tr>
+              <tr>
+                <th scope="row">County copy and search fees</th>
+                <td>At cost</td>
+                <td>Paid to the recorder at the published rate, itemized on your invoice. See the table below.</td>
+                <td>Pass-through</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rr-fee-table__note">Our service fees set December 2026. Each recorder visit carries its own trip fee: a job that cannot be finished in one visit bills one trip fee per visit, and we tell you before the second trip happens.</p>
+
+        <div class="dr-dont-box" style="max-width:860px;margin-left:auto;margin-right:auto;">
+          <h3>Two worked examples</h3>
+          <ul>
+            <li><strong>One grant deed, you have the document number.</strong> LA County trip fee $175, plus the county&rsquo;s $12 for a three-page certified copy. Total $187.</li>
+            <li><strong>Forty deeds on one property, no document numbers.</strong> Trip fee $175, plus 10 documents at $55 ($550), plus 25 documents at $40 ($1,000), plus the $95 name search setup, plus county copy fees at cost. Our fee comes to $1,820 before county copies. A job like that is days of counter time and more than one trip; a flat $175 does not survive contact with it.</li>
+          </ul>
+          <p style="margin:12px 0 0;font-size:0.88rem;color:#374151;line-height:1.7;">
+            For comparison, title and abstract companies in California charge $30 to $95 for a single deed copy and $95 to $375 for a name search, chain of title, or full abstract. County recorders price their own counter research by time: Ventura charges $24 per hour for a records search on behalf of a non-owner, and Mendocino charges $109 for each half hour past the first free hour. Our rates sit inside that range, not under it.
           </p>
         </div>
       </div>
@@ -433,7 +516,7 @@
             </tbody>
           </table>
         </div>
-        <p class="rr-fee-table__note">Verified August 2026 against each recorder&rsquo;s published fee schedule. County fees are subject to change without notice and are confirmed at the counter.</p>
+        <p class="rr-fee-table__note">Verified December 2026 against each recorder&rsquo;s published fee schedule. County fees are subject to change without notice and are confirmed at the counter.</p>
 
 
         <div class="dr-dont-box" style="max-width:860px;margin-left:auto;margin-right:auto;">
@@ -558,6 +641,10 @@
             <p>LA County charges a staff index search fee of $0.50 per name per year with a $1.00 minimum, and it is <strong>non-refundable</strong> — the county keeps it even if no matching document is located. Orange and Ventura staff do not search for the public, so a document number or book and page is required in those counties.</p>
           </details>
           <details class="faq-item faq-item--force">
+            <summary>What if you have to research the index to find the documents, rather than just buy a copy?</summary>
+            <p>That is a separate charge, because it is separate work. The trip fee covers the drive and the counter, and includes retrieval of up to 5 documents when you give us a document number or book and page. Documents past that are <strong>$55 each through document 15</strong> and <strong>$40 each after that</strong>. If you have no document number and we have to read the grantor and grantee index by name, add a <strong>$95 setup per name</strong>. County copy and search fees stay at cost. You approve a written not-to-exceed total for the whole job before we go.</p>
+          </details>
+          <details class="faq-item faq-item--force">
             <summary>Can I buy just one page of a recorded document?</summary>
             <p>No. Recorders issue the complete document only. There is no way to purchase a single page or an excerpt, which is why the final cost depends on the document&rsquo;s total page count.</p>
           </details>
@@ -600,6 +687,6 @@
 
   <div id="footer-placeholder"></div>
   <script src="/assets/js/footer.min.js" defer></script>
-  <script src="/assets/js/records-retrieval-calculator.min.js" defer></script>
+  <script src="/assets/js/records-retrieval-calculator.v2.min.js" defer></script>
 </body>
 </html>
