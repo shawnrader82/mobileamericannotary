@@ -1,4 +1,4 @@
-/* Records research order form: wizard + live quote.
+/* Document retrieval & research order form: wizard + live quote.
    Pricing constants mirror records-retrieval-calculator.v2 (decision 2026-12-08):
    trip fee per county visit includes retrieval of up to 5 documents;
    $55 each for documents 6-15, $40 each for 16+; $95 setup per name-only
@@ -173,7 +173,7 @@
 
   function buildSummary(q) {
     var out = [];
-    out.push("RECORDS RESEARCH ORDER REQUEST");
+    out.push("DOCUMENT RETRIEVAL & RESEARCH ORDER REQUEST");
     out.push("================================");
     out.push("Contact: " + form.querySelector("#rof-name").value + " / " + form.querySelector("#rof-phone").value + " / " + form.querySelector("#rof-email").value);
     out.push("");

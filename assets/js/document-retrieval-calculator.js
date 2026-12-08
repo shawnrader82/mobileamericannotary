@@ -1,5 +1,5 @@
 /**
- * Real Estate Records Retrieval Fee Calculator
+ * Real Estate Document Retrieval Fee Calculator
  * Mobile American Notary & Apostilles
  *
  * Scope: retrieval (purchase / in-person pickup) of documents ALREADY on record,
@@ -133,7 +133,7 @@
       if (tier1Count > 0) {
         var tier1Total = tier1Count * RESEARCH.tier1;
         serviceLines.push({
-          label: 'Records research — documents ' + (RESEARCH.included + 1) +
+          label: 'Index research — documents ' + (RESEARCH.included + 1) +
                  ' to ' + RESEARCH.tier1Max + ' (' + tier1Count + ' × ' +
                  fmt(RESEARCH.tier1) + ')',
           amount: tier1Total
@@ -144,7 +144,7 @@
         var tier2Count = docs - RESEARCH.tier1Max;
         var tier2Total = tier2Count * RESEARCH.tier2;
         serviceLines.push({
-          label: 'Records research — documents past ' + RESEARCH.tier1Max +
+          label: 'Index research — documents past ' + RESEARCH.tier1Max +
                  ' (' + tier2Count + ' × ' + fmt(RESEARCH.tier2) + ')',
           amount: tier2Total
         });

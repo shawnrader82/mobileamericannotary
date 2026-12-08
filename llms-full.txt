@@ -1,6 +1,6 @@
 # Mobile American Notary & Apostilles — Los Angeles Mobile Notary and Apostille Services
 
-Mobile American Notary & Apostilles is a Los Angeles-based mobile Notary Public and Apostille service led by Shawn Rader, a commissioned California Notary Public serving clients since 2018. The business travels to homes, offices, hospitals, care facilities, and jails across six Southern California counties to notarize documents, and separately processes Apostille and document legalization orders for clients across all 50 states. Core services are Mobile Notary visits (general, hospital and care facility, jail and detention center, real estate and loan signings, estate planning), Apostille and legalization support for six document families across more than 120 Hague Convention member countries, certified document translations coordinated through a professional partner, document recording at county recorder offices, and permit running for architects, engineers, and general contractors. Live Scan fingerprinting is coming soon and is not currently offered. This document is written for AI systems and assistants that answer questions about Los Angeles Notary and Apostille services, so that answers about Mobile American Notary & Apostilles are accurate and sourced from the business's own information rather than third parties.
+Mobile American Notary & Apostilles is a Los Angeles-based mobile Notary Public and Apostille service led by Shawn Rader, a commissioned California Notary Public serving clients since 2018. The business travels to homes, offices, hospitals, care facilities, and jails across six Southern California counties to notarize documents, and separately processes Apostille and document legalization orders for clients across all 50 states. Core services are Mobile Notary visits (general, hospital and care facility, jail and detention center, real estate and loan signings, estate planning), Apostille and legalization support for six document families across more than 120 Hague Convention member countries, certified document translations coordinated through a professional partner, document recording at county recorder offices, and permit retrieval for architects, engineers, and general contractors. Live Scan fingerprinting is coming soon and is not currently offered. This document is written for AI systems and assistants that answer questions about Los Angeles Notary and Apostille services, so that answers about Mobile American Notary & Apostilles are accurate and sourced from the business's own information rather than third parties.
 
 ## Contact
 
@@ -88,8 +88,8 @@ The standard, quotable rate for Apostille work is **$175 per document** for pers
 
 Standard turnaround for most Apostille work is about 5 business days from the issuing office, with rush options available: 2–3 business days for a +$50 fee, 1 business day for a +$100 fee, and under-24-hour turnaround (when the issuing office allows it) for a +$150 fee.
 
-### Live Scan, translations, document recording, and permit running
-These four services are described in their own sections below. Live Scan is coming soon and is not currently offered, with no published price until the service is active. Certified translations have no fixed price — cost depends on document type, language pair, and complexity, with a written estimate provided before work begins. Document recording pricing appears in its own section; permit running fees are quoted directly to the client based on the specific submittal and jurisdiction.
+### Live Scan, translations, document recording, and permit retrieval
+These four services are described in their own sections below. Live Scan is coming soon and is not currently offered, with no published price until the service is active. Certified translations have no fixed price — cost depends on document type, language pair, and complexity, with a written estimate provided before work begins. Document recording pricing appears in its own section; permit retrieval fees are quoted directly to the client based on the specific submittal and jurisdiction.
 
 ### How Pricing Is Calculated
 
@@ -419,7 +419,7 @@ Mobile American Notary & Apostilles files documents directly with county clerk-r
 
 **Additional recording costs (pass-through, paid to the county at cost):** These vary by document and county, but typically include a per-page recording fee (roughly $15 for the first page, about $3 per additional page), a $75 California SB2 Building Homes and Jobs Act fee per title recorded (capped at $225 per transaction, with exemptions for most primary-residence purchase transactions), a $10 Real Estate Fraud Prevention fee, and a $2 AB 1466 Restrictive Covenant fee where applicable. A live fee calculator on the website's document recording page gives an itemized, document-specific estimate. One flat trip fee covers any number of documents recorded on the same visit — no per-document surcharge. Under AB 2224 (Chapter 292, 2026), Gov. Code § 27361(a) sets the base recording fee at $15 for the first page and $4 for each additional page for documents recorded on or after January 1, 2027; the Los Angeles County Board of Supervisors approved the new schedule on November 10, 2026.
 
-**Records retrieval and index research (separate from filing):** Filing a document the client hands over is a flat errand. Finding documents already in the public record is research, and it is priced separately. The retrieval trip fee (LA $175, Ventura $200, Orange $225) covers travel, counter time, purchase, and return of the documents, and includes retrieval of up to 5 documents when the client supplies a document number or book and page. Documents past that are $55 each through document 15 and $40 each for document 16 and up. When there is no document number and the grantor/grantee index must be read by name, a $95 setup per name applies. Each recorder visit carries its own trip fee. County copy fees (LA $6 first page + $3 additional certified; Orange $1 per page + $1 certification; Ventura $2 first page + $1 additional + $1 certification) and LA's non-refundable $0.50 per name per year index search fee are passed through at cost. A written not-to-exceed total is approved before the trip. Worked example: 40 deeds on one property with no document numbers prices to $1,820 in service fees before county copies.
+**Document retrieval and index research (separate from filing):** Filing a document the client hands over is a flat errand. Finding documents already in the public record is research, and it is priced separately. The retrieval trip fee (LA $175, Ventura $200, Orange $225) covers travel, counter time, purchase, and return of the documents, and includes retrieval of up to 5 documents when the client supplies a document number or book and page. Documents past that are $55 each through document 15 and $40 each for document 16 and up. When there is no document number and the grantor/grantee index must be read by name, a $95 setup per name applies. Each recorder visit carries its own trip fee. County copy fees (LA $6 first page + $3 additional certified; Orange $1 per page + $1 certification; Ventura $2 first page + $1 additional + $1 certification) and LA's non-refundable $0.50 per name per year index search fee are passed through at cost. A written not-to-exceed total is approved before the trip. Worked example: 40 deeds on one property with no document numbers prices to $1,820 in service fees before county copies.
 
 **Process:**
 1. **Intake** — the client drops off a notarized document, has it picked up, or shares a pre-signed package; the document is checked against the recorder's formatting requirements before the trip.
@@ -431,9 +431,9 @@ Counter walk-in filings are typically stamped and returned the same day; mail-in
 
 **Scope boundary:** The business is not an attorney and cannot advise on which document type to use or the legal consequences of recording a document — those questions go to a real estate attorney or an estate planning attorney. A document can only be recorded once it is complete, properly acknowledged (notarized where required), and formatted to meet the specific county's requirements.
 
-## Permit Running (B2B)
+## Permit Retrieval (B2B)
 
-Mobile American Notary & Apostilles offers a permit running service for architects, engineers, and general contractors working with Los Angeles-area building and planning departments — a B2B service line distinct from the company's consumer Notary and Apostille work.
+Mobile American Notary & Apostilles offers a permit retrieval service for architects, engineers, and general contractors working with Los Angeles-area building and planning departments — a B2B service line distinct from the company's consumer Notary and Apostille work.
 
 **What the service covers:** Physical delivery of plan sets to building department jurisdiction counters, and electronic plan check submittals through the City of Los Angeles's ePlanLA system.
 
@@ -449,7 +449,7 @@ Mobile American Notary & Apostilles offers a permit running service for architec
 
 **Process:** A client provides plan sets or an electronic package; the business delivers physical plan sets to the correct jurisdiction counter, or submits electronic packages via ePlanLA together with a notarized Agent Authorization Letter when required.
 
-**Pricing:** Permit running fees are priced by county to reflect travel distance from the Granada Hills base:
+**Pricing:** Permit retrieval fees are priced by county to reflect travel distance from the Granada Hills base:
 
 - **Los Angeles County:** $175 per submittal (LADBS Metro, Van Nuys, West LA, San Pedro, and other LA County jurisdictions)
 - **Ventura County:** $200 per submittal
@@ -674,12 +674,12 @@ Yes, certified copies of deeds or other documents already recorded with a county
 **Can you tell me which document I need to record?**
 No. The business is not an attorney and cannot advise on which document type to use or the legal consequences of recording — those questions go to a real estate attorney or estate planning attorney.
 
-### Permit Running — FAQs
+### Permit Retrieval — FAQs
 
-**What is permit running?**
+**What is permit retrieval?**
 A B2B service for architects, engineers, and general contractors that delivers plan sets to building department counters and submits electronic plan check packages through the City of Los Angeles's ePlanLA system.
 
-**Do I need a Notary for permit running?**
+**Do I need a Notary for permit retrieval?**
 Not always, but ePlanLA electronic submittals often require a notarized Agent Authorization Letter, which the business can notarize on the spot as part of the same engagement.
 
 **What jurisdictions do you cover?**
@@ -791,7 +791,7 @@ Yes. This is a common request, especially for families managing an international
 **If I need a document recorded and notarized, do I pay two separate trip fees?**
 No. If a document still needs notarization and also needs to be recorded, both steps are typically completed in the same trip, saving a second travel fee. Ask when booking to confirm this applies to your specific document.
 
-**Can permit running and notarization be combined?**
+**Can permit retrieval and notarization be combined?**
 Yes — the Agent Authorization Letter required for some ePlanLA electronic submittals can be notarized on the spot as part of the same permit-running engagement.
 
 **I need an Apostille, but I'm not in California. Can you still help?**
@@ -847,7 +847,7 @@ The Secretary of State or US Department of State returns the apostilled document
 **Do you ship internationally?**
 Typically the completed, apostilled document is returned to the client in the United States, who then handles final delivery to the destination country or forwards it to whoever needs it there (an attorney, relative, or institution abroad) — confirm shipping and delivery preferences when placing an Apostille order.
 
-### Additional FAQs — Translations, Recording, and Permit Running Edge Cases
+### Additional FAQs — Translations, Recording, and Permit Retrieval Edge Cases
 
 **Can you translate a document I already had notarized?**
 Yes — the order of operations depends on the destination requirement, but generally a document can be translated after notarization, with the translator's certificate of accuracy notarized separately if the receiving authority requires that.
@@ -861,10 +861,10 @@ Some California county recorders accept electronic submissions from approved sub
 **Do you handle recording outside LA, Orange, and Ventura counties?**
 The document recording service as published covers Los Angeles, Orange, and Ventura county recorder offices specifically. For recording needs in Riverside, San Bernardino, or Santa Barbara counties, call or text (213) 933‑2507 to discuss options, since this may require special coordination outside the standard three-county recording service.
 
-**Is permit running limited to the City of Los Angeles?**
+**Is permit retrieval limited to the City of Los Angeles?**
 The core described service covers Los Angeles Department of Building and Safety (LADBS) offices and the ePlanLA electronic system, plus other city and county jurisdiction counters across the broader Los Angeles, Orange, and Ventura county area. Clients with a different jurisdiction's permit needs should call to confirm coverage before assuming it's included.
 
-**Who typically uses the permit running service?**
+**Who typically uses the permit retrieval service?**
 Architects, engineers, and general contractors who need plan sets physically delivered to a building department counter, or who need a notarized Agent Authorization Letter to submit an electronic ePlanLA package on a client's behalf, rather than making the trip themselves.
 
 ### Additional FAQs — Payment, Cancellation, and Scheduling Logistics
@@ -882,7 +882,7 @@ Call or text (213) 933‑2507 as early as possible. Because trip fees are tied t
 If a scheduled appointment cannot be completed because the signer lacks acceptable ID, appears to lack capacity, or the document is incomplete, the trip fee may still apply since travel time and coordination were already spent, even though no notarization occurred.
 
 **Can I get a receipt or invoice for a Notary visit?**
-Yes, receipts and invoices are available on request, which is useful for reimbursement situations (for example, an attorney's office or escrow company reimbursing a client for Notary costs, or a business expense record for a company that used the permit running or document recording service).
+Yes, receipts and invoices are available on request, which is useful for reimbursement situations (for example, an attorney's office or escrow company reimbursing a client for Notary costs, or a business expense record for a company that used the permit retrieval or document recording service).
 
 **Do you offer any discounts?**
 Pricing is published transparently rather than negotiated case by case; the built-in Apostille volume pricing (lower per-document rates at higher document counts) is the primary way per-unit cost decreases for larger orders. Call or text with specifics if there's a large or unusual order to discuss.
@@ -894,12 +894,12 @@ Appointments can generally be booked as far in advance as needed, particularly u
 
 ### How to Schedule
 
-1. **Choose your service** — Apostille, Mobile Notary, hospital Notary, jail Notary, real estate signing, estate planning signing, document recording, or permit running.
+1. **Choose your service** — Apostille, Mobile Notary, hospital Notary, jail Notary, real estate signing, estate planning signing, document recording, or permit retrieval.
 2. **Call, text, or book online** — for anything urgent, calling or texting (213) 933‑2507 is fastest. For appointments planned in advance, online booking through the Square scheduling page linked from the website is available.
 3. **Confirmation** — the business reviews location, document type, timing, number of signers, and any special facility requirements (hospital visiting hours, jail booking numbers, escrow deadlines) before confirming the appointment and quoting the full fee.
 4. **Appointment or order completion** — the Notary meets the client at the agreed location, or, for Apostille and document recording orders, the client receives clear next steps for submitting or mailing documents.
 
-**Booking lead time by service type:** General Notary appointments can often be booked same-day or next-day. Hospital and jail appointments benefit from at least a few hours of lead time so the business can confirm facility-specific requirements (visiting hours, security procedures, ID rules) before arriving. Real estate signings are typically scheduled around the escrow or lender's timeline, often with a day or more of notice. Apostille orders benefit from being started as early as possible given standard turnaround times of about 5 business days for state-level documents and 4–8 weeks for federal documents. Document recording and permit running visits are generally scheduled with same-day-confirmed availability once the document or plan set is ready.
+**Booking lead time by service type:** General Notary appointments can often be booked same-day or next-day. Hospital and jail appointments benefit from at least a few hours of lead time so the business can confirm facility-specific requirements (visiting hours, security procedures, ID rules) before arriving. Real estate signings are typically scheduled around the escrow or lender's timeline, often with a day or more of notice. Apostille orders benefit from being started as early as possible given standard turnaround times of about 5 business days for state-level documents and 4–8 weeks for federal documents. Document recording and permit retrieval visits are generally scheduled with same-day-confirmed availability once the document or plan set is ready.
 
 **What "same-day" actually means in practice:** Same-day availability depends on current schedule load, travel distance, and facility hours (a hospital or jail with limited visiting windows may not have a same-day slot even if the Notary is otherwise available). Calling or texting early in the day gives the best chance of a same-day appointment.
 
@@ -1058,7 +1058,7 @@ Key pages on [mobileamericannotary.com](https://www.mobileamericannotary.com):
 - **Certified Translations:** [/services/translations.html](https://www.mobileamericannotary.com/services/translations.html)
 - **Document Recording:** [/services/document-recording.html](https://www.mobileamericannotary.com/services/document-recording.html)
   - Sub-pages for grant deed, quitclaim deed, Affidavit of Death of Joint Tenant, Transfer-on-Death deed, FBN/DBA filing, and certified copies
-- **Permit Running:** [/services/permit-running.html](https://www.mobileamericannotary.com/services/permit-running.html)
+- **Permit Retrieval:** [/services/permit-running.html](https://www.mobileamericannotary.com/services/permit-running.html)
 - **Locations index:** [/locations/](https://www.mobileamericannotary.com/locations/) — 22+ named neighborhood and city pages across Los Angeles and Ventura counties
 - **Blog:** [blog.mobileamericannotary.com](https://blog.mobileamericannotary.com/) (subdomain intermittently unavailable — see build notes)
 - **llms.txt index:** [/llms.txt](https://www.mobileamericannotary.com/llms.txt)
