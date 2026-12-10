@@ -1,0 +1,3 @@
+address,county,apn,owner_names,document_numbers,recording_years,expected_documents
+"123 Main St, Los Angeles, CA 90012",Los Angeles,2345-678-9010,"Garcia, Maria (grantor) and Lee, David (grantee)","DG-123456789; Bk 4521 Pg 88",1998-2015,5
+"456 Oak Ave, Ventura, CA 93001",Ventura,,"Nguyen, Thanh",,2005,3

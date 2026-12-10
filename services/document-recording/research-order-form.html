@@ -45,7 +45,7 @@
     "Orange County",
     "Ventura County"
   ],
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-10",
   "datePublished": "2026-02-07"
 }
 </script>
@@ -110,6 +110,12 @@
         <div class="rof-step" data-step="1" hidden>
           <h2>2. Which properties?</h2>
           <p class="rof-step-sub">Up to 5 properties per request. The recorder&rsquo;s index is searched by name and document number (instrument number in Orange and Ventura), not street address - owner names are what make research fast and cheap.</p>
+          <div class="rof-import" id="rof-import">
+            <label class="rof-import-label" for="rof-import-file">Have a list? Import a CSV or Excel file</label>
+            <p class="rof-import-sub">One property per row: address, county, APN, owner names, document numbers, recording years, expected documents. <a href="/assets/templates/document-retrieval-order-template.csv" download>Download the template</a> to see the exact columns. Files with more than 5 rows import the first 5; split the rest into a second request.</p>
+            <input type="file" id="rof-import-file" class="rof-import-file" accept=".csv,.xlsx,.xls" />
+            <p class="rof-import-status" id="rof-import-status" hidden></p>
+          </div>
           <div id="rof-props"></div>
           <button type="button" class="rof-add-prop" id="rof-add-prop">+ Add another property</button>
           <div class="rof-nav">

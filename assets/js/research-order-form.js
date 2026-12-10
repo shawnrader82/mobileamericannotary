@@ -263,6 +263,168 @@
     refresh();
   });
 
+  // ---- CSV / Excel import (step 2) ----
+  var importInput = document.getElementById("rof-import-file");
+  var importStatus = document.getElementById("rof-import-status");
+
+  function parseCSV(text) {
+    text = text.replace(/^\uFEFF/, "");
+    var rows = [], row = [], field = "", inQ = false, i = 0, ch;
+    while (i < text.length) {
+      ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+          inQ = false; i += 1; continue;
+        }
+        field += ch; i += 1; continue;
+      }
+      if (ch === '"') { inQ = true; i += 1; continue; }
+      if (ch === ",") { row.push(field); field = ""; i += 1; continue; }
+      if (ch === "\r") { i += 1; continue; }
+      if (ch === "\n") { row.push(field); field = ""; rows.push(row); row = []; i += 1; continue; }
+      field += ch; i += 1;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(function (r) {
+      return r.some(function (c) { return String(c).trim() !== ""; });
+    });
+  }
+
+  function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+
+  var HEADER_MAP = {
+    "address": "addr", "property address": "addr", "street address": "addr", "street": "addr", "property": "addr", "property location": "addr",
+    "county": "county", "county recorder": "county", "recorder": "county",
+    "apn": "apn", "apn parcel id": "apn", "parcel id": "apn", "parcel number": "apn", "parcel": "apn", "apn parcel number": "apn", "tax parcel number": "apn", "assessor parcel number": "apn", "apn number": "apn",
+    "owner names": "names", "owner": "names", "owners": "names", "grantor": "names", "grantee": "names", "grantor grantee": "names", "names": "names", "owner grantor grantee names": "names", "owner name": "names", "parties": "names",
+    "document numbers": "docnums", "document number": "docnums", "doc numbers": "docnums", "doc number": "docnums", "instrument number": "docnums", "instrument numbers": "docnums", "book page": "docnums", "book and page": "docnums", "book page number": "docnums", "recording number": "docnums", "document numbers book page": "docnums",
+    "recording years": "years", "years": "years", "recording date": "years", "recording dates": "years", "approx recording years": "years", "approximate recording years": "years", "year recorded": "years",
+    "expected documents": "docCount", "documents": "docCount", "document count": "docCount", "doc count": "docCount", "number of documents": "docCount", "documents needed": "docCount", "expected documents needed": "docCount", "how many documents": "docCount"
+  };
+
+  function countyOf(v) {
+    var s = norm(v);
+    if (/ventura|^vc$/.test(s)) return "ventura";
+    if (/orange|^oc$/.test(s)) return "oc";
+    return "la";
+  }
+
+  function tableToRows(rows) {
+    if (rows.length < 2) return null;
+    var cols = rows[0].map(function (h) { return HEADER_MAP[norm(h)] || null; });
+    if (!cols.some(function (c) { return c; })) return null;
+    return rows.slice(1).map(function (r) {
+      var o = { addr: "", county: "la", apn: "", names: "", docnums: "", years: "", docCount: "" };
+      cols.forEach(function (key, i) {
+        if (!key) return;
+        var v = String(r[i] == null ? "" : r[i]).trim();
+        if (v) o[key] = v;
+      });
+      return o;
+    }).filter(function (o) { return o.addr || o.names || o.apn || o.docnums; });
+  }
+
+  function loadXlsxLib(cb, onErr) {
+    if (window.XLSX) { cb(); return; }
+    var s = document.createElement("script");
+    s.src = "/assets/js/lib/xlsx-mini.js";
+    s.onload = cb;
+    s.onerror = onErr;
+    document.head.appendChild(s);
+  }
+
+  function setStatus(msg, isErr) {
+    if (!msg) { importStatus.hidden = true; return; }
+    importStatus.hidden = false;
+    importStatus.textContent = msg;
+    importStatus.className = "rof-import-status" + (isErr ? " rof-import-status--err" : "");
+  }
+
+  function propIsBlank(el) {
+    return !el.querySelector(".rof-p-addr").value.trim() && !el.querySelector(".rof-p-names").value.trim() &&
+           !el.querySelector(".rof-p-apn").value.trim() && !el.querySelector(".rof-p-docnums").value.trim();
+  }
+
+  function fillProp(el, o) {
+    el.querySelector(".rof-p-addr").value = o.addr || "";
+    el.querySelector(".rof-p-apn").value = o.apn || "";
+    el.querySelector(".rof-p-county").value = countyOf(o.county);
+    el.querySelector(".rof-p-names").value = o.names || "";
+    el.querySelector(".rof-p-years").value = o.years || "";
+    var hasDocs = !!(o.docnums && o.docnums.trim());
+    el.querySelector(".rof-p-hasdocs").value = hasDocs ? "yes" : "no";
+    el.querySelector(".rof-p-docnums").value = hasDocs ? o.docnums.replace(/;/g, "\n") : "";
+    var dc = parseInt(o.docCount, 10);
+    el.querySelector(".rof-p-doccount").value = (!isNaN(dc) && dc >= 1) ? Math.min(dc, 200) : 5;
+    syncProp(el);
+  }
+
+  function importRows(rows, label) {
+    if (!rows || !rows.length) {
+      setStatus("Could not read " + label + ": no recognizable columns. Use the template's headers (address, county, apn, owner_names, document_numbers, recording_years, expected_documents).", true);
+      return;
+    }
+    var existing = Array.prototype.slice.call(propsBox.querySelectorAll(".rof-prop"));
+    var allBlank = existing.length && existing.every(propIsBlank);
+    if (allBlank) {
+      existing.forEach(function (el) { propsBox.removeChild(el); });
+    }
+    var room = MAX_PROPS - propsBox.querySelectorAll(".rof-prop").length;
+    var take = rows.slice(0, Math.max(room, 0));
+    take.forEach(function (o) {
+      var el = propCard();
+      propsBox.appendChild(el);
+      fillProp(el, o);
+    });
+    renumber();
+    refresh();
+    var msg = "Imported " + take.length + " propert" + (take.length === 1 ? "y" : "ies") + " from " + label + ".";
+    if (rows.length > take.length) msg += " " + (rows.length - take.length) + " row" + (rows.length - take.length === 1 ? "" : "s") + " over the 5-property limit were skipped; send a second request for the rest.";
+    setStatus(msg, false);
+  }
+
+  if (importInput) {
+    importInput.addEventListener("change", function () {
+      var file = importInput.files && importInput.files[0];
+      if (!file) return;
+      var name = file.name;
+      var lower = name.toLowerCase();
+      if (/\.(xlsx|xls)$/.test(lower)) {
+        setStatus("Reading " + name + "...", false);
+        loadXlsxLib(function () {
+          try {
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var wb = XLSX.read(new Uint8Array(reader.result), { type: "array" });
+                var ws = wb.Sheets[wb.SheetNames[0]];
+                var grid = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
+                importRows(tableToRows(grid), name);
+              } catch (e) {
+                setStatus("Could not read " + name + ". If it is an older Excel file, save it as .xlsx or .csv and try again.", true);
+              }
+            };
+            reader.onerror = function () { setStatus("Could not read " + name + ".", true); };
+            reader.readAsArrayBuffer(file);
+          } catch (e) {
+            setStatus("Could not read " + name + ".", true);
+          }
+        }, function () {
+          setStatus("The Excel reader failed to load. Save the file as .csv and try again.", true);
+        });
+      } else {
+        var reader2 = new FileReader();
+        reader2.onload = function () {
+          importRows(tableToRows(parseCSV(String(reader2.result))), name);
+        };
+        reader2.onerror = function () { setStatus("Could not read " + name + ".", true); };
+        reader2.readAsText(file);
+      }
+      importInput.value = "";
+    });
+  }
+
   // init: one property card
   var first = propCard();
   propsBox.appendChild(first);
