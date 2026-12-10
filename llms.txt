@@ -126,7 +126,7 @@
 ## Document Recording & Document Retrieval
 
 - [Document Recording Service](https://www.mobileamericannotary.com/services/document-recording.html): Filing deeds, FBN statements, and affidavits at the LA, Orange, or Ventura County Recorder. Trip fee LA $175, Ventura $200, Orange $225, flat per visit for filing.
-- [Document Retrieval & Certified Copies](https://www.mobileamericannotary.com/services/document-recording/certified-copies.html): In-person retrieval at the county recorder. Trip fee includes up to 5 documents; documents researched past that are $55 each through 15 and $40 each after; a name-based index search adds $95 per name. County copy fees passed through at cost. Live calculator on the page.
+- [Document Retrieval & Research](https://www.mobileamericannotary.com/services/document-recording/document-retrieval.html): In-person retrieval at the county recorder. Trip fee includes up to 5 documents; documents researched past that are $55 each through 15 and $40 each after; a name-based index search adds $95 per name. County copy fees passed through at cost. Live calculator on the page.
 - [Grant Deed Recording](https://www.mobileamericannotary.com/services/document-recording/grant-deed.html)
 - [Quitclaim Deed Recording](https://www.mobileamericannotary.com/services/document-recording/quitclaim-deed.html)
 - [Transfer-on-Death Deed Recording](https://www.mobileamericannotary.com/services/document-recording/transfer-on-death-deed.html)

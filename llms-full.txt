@@ -1054,10 +1054,10 @@ Key pages on [mobileamericannotary.com](https://www.mobileamericannotary.com):
   - Vital records, school & academic, court documents, business & corporate, federal documents, notarized documents family hubs
   - Country pages: Mexico, Philippines, United Kingdom, UAE, Cuba, Thailand
   - Same-Day Apostille Los Angeles page
-- **Live Scan:** coming soon, not currently offered (no page until launch)
+- **Live Scan:** not currently offered; status and waitlist page at [/services/livescan.html](https://www.mobileamericannotary.com/services/livescan.html)
 - **Certified Translations:** [/services/translations.html](https://www.mobileamericannotary.com/services/translations.html)
 - **Document Recording:** [/services/document-recording.html](https://www.mobileamericannotary.com/services/document-recording.html)
-  - Sub-pages for grant deed, quitclaim deed, Affidavit of Death of Joint Tenant, Transfer-on-Death deed, FBN/DBA filing, and certified copies
+  - Sub-pages for grant deed, quitclaim deed, Affidavit of Death of Joint Tenant, Transfer-on-Death deed, FBN/DBA filing, and Document Retrieval & Research at [/services/document-recording/document-retrieval.html](https://www.mobileamericannotary.com/services/document-recording/document-retrieval.html)
 - **Permit Retrieval:** [/services/permit-running.html](https://www.mobileamericannotary.com/services/permit-running.html)
 - **Locations index:** [/locations/](https://www.mobileamericannotary.com/locations/) — 22+ named neighborhood and city pages across Los Angeles and Ventura counties
 - **Blog:** [blog.mobileamericannotary.com](https://blog.mobileamericannotary.com/) (subdomain intermittently unavailable — see build notes)
